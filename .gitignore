@@ -2,51 +2,46 @@
 # Dependencies
 node_modules/
 
-# Build outputs
-dist/
-build/
-.next/
-out/
-
-# Environment variables
-.env
-.env.local
-.env.*
-
-# IDE specific
+# Editor/IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
+*.tmp
+
+# Environment files
+.env
+.env.local
+*.env.*
 
 # Logs
 *.log
 
-# Coverage
-coverage/
-htmlcov/
-.coverage
+# Build artifacts
+dist/
+build/
+target/
 
-# Python
+# Python specific
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
+
+# Java specific
+*.class
+*.jar
+*.war
+*.ear
+
+# C/C++ specific
+*.o
+*.obj
+*.a
+*.lib
 *.so
-*.egg-info/
-.eggs/
-
-# Temporary files
-*.tmp
-.DS_Store
-Thumbs.db
-
-# MyPy
-.mypy_cache/
-
-# Pytest
-.pytest_cache/
+*.dll
+*.dylib
 
 # Compressed files
 *.zip
@@ -71,4 +66,18 @@ Thumbs.db
 *.tar.bz2
 *.tar.xz
 *.tar.zst
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Cache directories
+.mypy_cache/
+.pytest_cache/
+.gradle/
 ```
