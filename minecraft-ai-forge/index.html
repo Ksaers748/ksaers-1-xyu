@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft AI Forge - Создание Модов с ИИ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🔨 Minecraft AI Forge</h1>
+            </div>
+            
+            <div class="mod-list">
+                <h2>Мои Моды</h2>
+                <button id="newModBtn" class="btn-primary">+ Новый мод</button>
+                <ul id="modList"></ul>
+            </div>
+            
+            <div class="system-status">
+                <h3>Статус нейросетей</h3>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>gemini-3-flash (Основная)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>minimax-m2.5</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>minimax-m2.7 (Агент проверки)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>qwen3.5-397b-a17b</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>glm-5</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span>kimi-k2.5</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основная область -->
+        <main class="main-content">
+            <!-- Чат с пользователем -->
+            <section class="chat-section">
+                <div class="chat-header">
+                    <h2>Чат с Gemini</h2>
+                    <span id="currentModName" class="current-mod">Нет выбранного мода</span>
+                </div>
+                
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message system">
+                        <div class="message-content">
+                            Привет! Я Gemini - ваш помощник в создании модов для Minecraft. 
+                            Опишите идею вашего мода, и я помогу реализовать её с помощью других нейросетей!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <textarea id="userInput" placeholder="Опишите ваш мод или задайте вопрос..."></textarea>
+                    <div class="input-actions">
+                        <button id="sendBtn" class="btn-primary">Отправить</button>
+                        <label class="file-upload">
+                            <input type="file" id="fileUpload" accept="image/*,.fbx,.obj,.glb,.gltf,.mp3,.wav,.ogg" multiple>
+                            📎 Файл
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Панель активности нейросетей -->
+            <section class="activity-panel">
+                <h3>Активность нейросетей</h3>
+                <div id="activityFeed" class="activity-feed">
+                    <!-- Сюда будут добавляться сообщения об активности -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Правая панель - структура проекта -->
+        <aside class="project-panel">
+            <h3>Структура проекта</h3>
+            <div id="projectTree" class="project-tree">
+                <p class="empty-state">Выберите или создайте мод</p>
+            </div>
+            
+            <div class="build-section">
+                <button id="buildBtn" class="btn-success" disabled>🏗️ Собрать мод</button>
+                <button id="downloadBtn" class="btn-primary" disabled>📥 Скачать .jar</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Модальное окно создания мода -->
+    <div id="newModModal" class="modal">
+        <div class="modal-content">
+            <h2>Создать новый мод</h2>
+            <form id="newModForm">
+                <div class="form-group">
+                    <label for="modName">Название мода:</label>
+                    <input type="text" id="modName" required>
+                </div>
+                <div class="form-group">
+                    <label for="minecraftVersion">Версия Minecraft:</label>
+                    <select id="minecraftVersion">
+                        <option value="1.20.4">1.20.4</option>
+                        <option value="1.20.1">1.20.1</option>
+                        <option value="1.19.4">1.19.4</option>
+                        <option value="1.18.2">1.18.2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modLoader">Загрузчик модов:</label>
+                    <select id="modLoader">
+                        <option value="forge">Forge</option>
+                        <option value="fabric">Fabric</option>
+                        <option value="neoforge">NeoForge</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelModBtn" class="btn-secondary">Отмена</button>
+                    <button type="submit" class="btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
